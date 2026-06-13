@@ -63,7 +63,7 @@ window.portfolioData = {
       isLive: true,
       thumbnail: { gradient: '135deg, #2563eb, #1e40af' },
       liveUrl: 'https://www.lotuscarrental.is/rent-a-car-in-iceland',
-      technologies: ['HTML5', 'CSS3', 'Vanilla JS', 'CRO'],
+      technologies: ['HTML5', 'CSS3', 'Javascript', 'CRO'],
       tags: ['Redesign', 'Booking', 'CRO', 'Filters'],
       overview: 'A full-page redesign of the Lotus Car Rental booking page. The goal was to streamline the user journey, making it easier to filter, compare, and select rental cars in Iceland.',
       whatChanged: [
@@ -95,7 +95,7 @@ window.portfolioData = {
       isLive: true,
       thumbnail: { gradient: '135deg, #f59e0b, #d97706' },
       liveUrl: 'https://www.lotuscarrental.is/rent-a-car-in-iceland/insurances',
-      technologies: ['HTML5', 'CSS3', 'Vanilla JS', 'CRO'],
+      technologies: ['HTML5', 'CSS3', 'Javascript', 'CRO'],
       tags: ['Insurances', 'Checkout', 'CRO', 'Pricing Cards'],
       overview: 'Redesigned the insurance add-on step in the Lotus Car Rental booking funnel. The goal was to simplify complex coverage options, highlight the premium packages, and reduce user hesitation during checkout.',
       whatChanged: [
@@ -127,7 +127,7 @@ window.portfolioData = {
       isLive: true,
       thumbnail: { gradient: '135deg, #10b981, #047857' },
       liveUrl: 'https://www.lotuscarrental.is/rent-a-car-in-iceland/extras',
-      technologies: ['HTML5', 'CSS3', 'Vanilla JS', 'CRO'],
+      technologies: ['HTML5', 'CSS3', 'Javascript', 'CRO'],
       tags: ['Add-ons', 'Checkout', 'CRO', 'UX'],
       overview: 'Revamped the "Extras" step of the booking funnel. The objective was to make add-ons like Wi-Fi, camping gear, and child seats easier to discover and add to the cart without overwhelming the user.',
       whatChanged: [
@@ -159,7 +159,7 @@ window.portfolioData = {
       isLive: true,
       thumbnail: { gradient: '135deg, #8b5cf6, #5b21b6' },
       liveUrl: 'https://www.lotuscarrental.is/rent-a-car-in-iceland/personal',
-      technologies: ['HTML5', 'CSS3', 'Vanilla JS', 'CRO', 'Forms'],
+      technologies: ['HTML5', 'CSS3', 'Javascript', 'CRO', 'Forms'],
       tags: ['Forms', 'Checkout', 'CRO', 'UX'],
       overview: 'The final major step of the booking funnel: collecting driver details and processing the reservation. The primary goal was to eliminate form friction, reduce cognitive load, and ensure high trust during data entry.',
       whatChanged: [
@@ -191,7 +191,7 @@ window.portfolioData = {
       isLive: true,
       thumbnail: { gradient: '135deg, #f43f5e, #be123c' },
       liveUrl: 'https://www.lotuscarrental.is/rent-a-car-in-iceland/receipt',
-      technologies: ['HTML5', 'CSS3', 'Vanilla JS', 'CRO'],
+      technologies: ['HTML5', 'CSS3', 'Javascript', 'CRO'],
       tags: ['Receipt', 'Checkout', 'CRO', 'UX'],
       overview: 'The final step of the car rental checkout funnel. The goal of the receipt page redesign was to provide a clean, reassuring summary of the rental, highlight pickup instructions, and offer a print- and download-friendly layout.',
       whatChanged: [
@@ -223,7 +223,7 @@ window.portfolioData = {
       isLive: true,
       thumbnail: { gradient: '135deg, #06b6d4, #0891b2' },
       liveUrl: 'https://www.lotuscarrental.is/',
-      technologies: ['HTML5', 'CSS3', 'Vanilla JS', 'CRO'],
+      technologies: ['HTML5', 'CSS3', 'Javascript', 'CRO'],
       tags: ['Homepage', 'Landing Page', 'CRO', 'UX'],
       overview: 'A comprehensive redesign of the main homepage to increase search completion, decrease bounce rate, and drive more traffic into the booking funnel. The focus was on clarifying key value propositions and simplifying the search form.',
       whatChanged: [
@@ -255,7 +255,7 @@ window.portfolioData = {
       isLive: false,
       thumbnail: { gradient: '135deg, #ec4899, #8b5cf6' },
       liveUrl: 'https://lucyandyak.com/collections/new-in',
-      technologies: ['HTML5', 'CSS3', 'Vanilla JS', 'CRO'],
+      technologies: ['HTML5', 'CSS3', 'Javascript', 'CRO'],
       tags: ['Product Page', 'Size Selector', 'CRO', 'UX'],
       overview: 'An experiment designed to optimize the size selection experience on Lucy & Yak\'s product detail pages (PDP). By redesigning the size options layout and integrating clearer availability status, the goal was to reduce sizing hesitation and add-to-cart friction.',
       whatChanged: [
@@ -287,7 +287,7 @@ window.portfolioData = {
       isLive: false,
       thumbnail: { gradient: '135deg, #10b981, #3b82f6' },
       liveUrl: 'https://lucyandyak.com/collections',
-      technologies: ['HTML5', 'CSS3', 'Vanilla JS', 'CRO'],
+      technologies: ['HTML5', 'CSS3', 'Javascript', 'CRO'],
       tags: ['Collection Page', 'Promo Banner', 'CRO', 'UX'],
       overview: 'An A/B test targeting the collection pages to promote Lucy & Yak\'s gift card offerings. The variant introduces a highly engaging, brand-aligned promotional card ("Gift Card Boost") directly within the product grid list, utilizing empty space and high-intent browsing moments.',
       whatChanged: [
@@ -319,7 +319,7 @@ window.portfolioData = {
       isLive: false,
       thumbnail: { gradient: '135deg, #0f766e, #115e59' },
       liveUrl: 'https://dutchbarn.com/products/dutch-barn-vodka',
-      technologies: ['HTML5', 'CSS3', 'Vanilla JS', 'CRO'],
+      technologies: ['HTML5', 'CSS3', 'Javascript', 'CRO'],
       tags: ['Product Page', 'Social Proof', 'CRO', 'UX'],
       overview: 'An experiment designed to leverage social proof on the Dutch Barn Vodka product page. The variant introduces a dynamic popularity banner overlaid directly on the primary product image, indicating purchase velocity ("XXX sold in the last 24 hours") to build trust and urgency.',
       whatChanged: [
@@ -351,7 +351,7 @@ window.portfolioData = {
       isLive: false,
       thumbnail: { gradient: '135deg, #1e293b, #0f172a' },
       liveUrl: 'https://generationtux.com/collection/tuxedos-and-suits/mystic-blue-peak-lapel-suit',
-      technologies: ['HTML5', 'CSS3', 'Vanilla JS', 'CRO'],
+      technologies: ['HTML5', 'CSS3', 'Javascript', 'CRO'],
       tags: ['Product Page', 'Sticky Bar', 'CRO', 'UX'],
       overview: 'An experiment designed to increase booking/customization progression on Generation Tux product pages. The variant adds a detailed sticky bottom bar that displays selected items, current pricing, and a clear call-to-action ("Customize Fit" or "Rent Suit") that remains accessible as users scroll through suit details.',
       whatChanged: [
@@ -383,7 +383,7 @@ window.portfolioData = {
       isLive: false,
       thumbnail: { gradient: '135deg, #ea580c, #c2410c' },
       liveUrl: 'https://try.wefeedraw.com/meals-fb-mof',
-      technologies: ['HTML5', 'CSS3', 'Vanilla JS', 'CRO'],
+      technologies: ['HTML5', 'CSS3', 'Javascript', 'CRO'],
       tags: ['Landing Page', 'Interactive Tabs', 'CRO', 'UX'],
       overview: 'An A/B test on the primary subscription landing page for We Feed Raw. The variant replaces a static text layout below the hero with an interactive tab switcher, allowing prospective customers to quickly toggle between recipe plans, transition guides, and ingredient transparency details.',
       whatChanged: [
@@ -415,7 +415,7 @@ window.portfolioData = {
       isLive: false,
       thumbnail: { gradient: '135deg, #7c3aed, #4f46e5' },
       liveUrl: 'https://rasa.com/connect-with-rasa',
-      technologies: ['HTML5', 'CSS3', 'Vanilla JS', 'CRO'],
+      technologies: ['HTML5', 'CSS3', 'Javascript', 'CRO'],
       tags: ['Landing Page', 'Contact Form', 'CRO', 'UX'],
       overview: 'A comprehensive redesign of Rasa\'s core B2B contact and consultation landing page. The objective was to decrease form abandonment and elevate the quality of incoming developer and enterprise sales leads by restructuring page hierarchy and form UX.',
       whatChanged: [
@@ -447,7 +447,7 @@ window.portfolioData = {
       isLive: true,
       thumbnail: { gradient: '135deg, #0284c7, #0369a1' },
       liveUrl: 'https://www.tenable.com/lp/campaigns/25/nessus-multiprdct/buy',
-      technologies: ['HTML5', 'CSS3', 'Vanilla JS', 'CRO'],
+      technologies: ['HTML5', 'CSS3', 'Javascript', 'CRO'],
       tags: ['Pricing Page', 'B2B Checkout', 'CRO', 'UX'],
       overview: 'An optimization test on Tenable\'s Nessus buy-flow landing page. The redesigned variant replaces the old, dense table-based buy layout with modern pricing cards, a clean quantity multiplier widget, and an optimized path to the cart.',
       whatChanged: [
@@ -479,7 +479,7 @@ window.portfolioData = {
       isLive: true,
       thumbnail: { gradient: '135deg, #f97316, #c2410c' },
       liveUrl: 'https://www.tenable.com/lp/campaigns/25/tenable-one/',
-      technologies: ['HTML5', 'CSS3', 'Vanilla JS', 'CRO'],
+      technologies: ['HTML5', 'CSS3', 'Javascript', 'CRO'],
       tags: ['Landing Page', 'Lead Generation', 'CRO', 'UX'],
       overview: 'An enterprise-focused A/B test redesigning the campaign landing page for Tenable One. The variant replaces a traditional layout with a clean, high-impact hero structure, optimized benefit cards, and a simplified demo request flow to improve B2B customer acquisition.',
       whatChanged: [
@@ -511,7 +511,7 @@ window.portfolioData = {
       isLive: false,
       thumbnail: { gradient: '135deg, #ef4444, #dc2626' },
       liveUrl: 'https://www.vodafone.pt/pacotes/',
-      technologies: ['HTML5', 'CSS3', 'Vanilla JS', 'CRO'],
+      technologies: ['HTML5', 'CSS3', 'Javascript', 'CRO'],
       tags: ['Pricing Page', 'Comparison Table', 'CRO', 'UX'],
       overview: 'An A/B test designed to optimize package comparisons on Vodafone Portugal\'s fiber broadband page. The variant introduces a completely redesigned, highly detailed comparative pricing table below the fold, enabling users to easily evaluate broadband speed, TV channels, and mobile SIM limits side-by-side.',
       whatChanged: [
@@ -543,7 +543,7 @@ window.portfolioData = {
       isLive: false,
       thumbnail: { gradient: '135deg, #2563eb, #3b82f6' },
       liveUrl: 'https://www.invoicesimple.com/pricing-packages',
-      technologies: ['HTML5', 'CSS3', 'Vanilla JS', 'CRO'],
+      technologies: ['HTML5', 'CSS3', 'Javascript', 'CRO'],
       tags: ['Pricing Page', 'SaaS Checkout', 'CRO', 'UX'],
       overview: 'An A/B test targeting the pricing page for Invoice Simple. The variant modernizes the SaaS plans presentation by introducing clean, comparative pricing cards, a billing cycle toggle (Monthly vs. Annual), and restructured benefit lists to reduce cart drop-offs.',
       whatChanged: [

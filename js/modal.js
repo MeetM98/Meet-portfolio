@@ -28,7 +28,11 @@ window.modal = (() => {
   }
 
   function open(projectId) {
-    const project = portfolioData.projects.find(p => p.id === projectId);
+    // Search both project arrays
+    let project = portfolioData.projects.find(p => p.id === projectId);
+    if (!project) {
+      project = portfolioData.webProjects.find(p => p.id === projectId);
+    }
     if (!project) return;
 
     currentId = projectId;
@@ -50,8 +54,10 @@ window.modal = (() => {
     overlay.classList.add('is-open');
     document.body.style.overflow = 'hidden';
 
-    // Init comparison slider after render
-    window.comparison.reinit();
+    // Init comparison slider only for CRO projects (which have before/after)
+    if (project.beforeImage && project.afterImage) {
+      window.comparison.reinit();
+    }
 
     // Focus trap
     requestAnimationFrame(() => {

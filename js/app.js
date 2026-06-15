@@ -5,8 +5,8 @@
 (function () {
   'use strict';
 
-  const { personal, skills, categories } = portfolioData;
-  const { renderCategoryFilters, renderSkillGroup, renderAboutCards, renderContactLinks } = window.components;
+  const { personal, skills, categories, experience } = portfolioData;
+  const { renderCategoryFilters, renderSkillGroup, renderAboutCards, renderContactLinks, renderExperienceItem } = window.components;
 
   // ─── Boot ───────────────────────────────────────────────
   function boot() {
@@ -17,6 +17,7 @@
     initThemeToggle();
     initNavToggle();
     initSmoothScroll();
+    initScrollSpy();
   }
 
   // ─── Render all static/dynamic sections ─────────────────
@@ -24,6 +25,7 @@
     renderHeroStats();
     renderCategoryFilterSection();
     renderSkillsSection();
+    renderExperienceSection();
     renderAboutSection();
     renderContactSection();
     renderFooter();
@@ -83,6 +85,43 @@
       const html = renderSkillGroup(g);
       return html;
     }).join('');
+  }
+
+  // ─── Experience section ──────────────────────────────────
+  function renderExperienceSection() {
+    const expList = document.querySelector('.experience-list');
+    if (expList && experience) {
+      expList.innerHTML = experience.map((exp, index) => renderExperienceItem(exp, index)).join('');
+
+      // Wire up accordion interactions
+      const cards = expList.querySelectorAll('.accordion-card');
+      cards.forEach(card => {
+        const header = card.querySelector('.exp-header-wrap');
+        header.addEventListener('click', () => {
+          const isCurrentlyExpanded = card.classList.contains('is-expanded');
+
+          // Option: Close all others first (Accordion behavior)
+          cards.forEach(c => {
+            c.classList.remove('is-expanded');
+            c.querySelector('.exp-header-wrap').setAttribute('aria-expanded', 'false');
+          });
+
+          // Toggle this one
+          if (!isCurrentlyExpanded) {
+            card.classList.add('is-expanded');
+            header.setAttribute('aria-expanded', 'true');
+          }
+        });
+
+        // Add keyboard accessibility
+        header.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            header.click();
+          }
+        });
+      });
+    }
   }
 
   // ─── About section ───────────────────────────────────────
@@ -161,6 +200,43 @@
         }
       });
     });
+  }
+
+  // ─── ScrollSpy for Active Nav Links ────────────────────────
+  function initScrollSpy() {
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+    if (!sections.length || !navLinks.length) return;
+
+    window.addEventListener('scroll', window.utils.throttle(() => {
+      let current = '';
+      const scrollY = window.scrollY;
+      const offset = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-height') || '68') + 50;
+
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - offset;
+        const sectionHeight = section.offsetHeight;
+        if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      // Special case for reaching the bottom of the page (activates contact)
+      if ((window.innerHeight + scrollY) >= document.body.offsetHeight - 50) {
+        current = 'contact';
+      }
+
+      navLinks.forEach(link => {
+        const href = link.getAttribute('href');
+        if (href === `#${current}`) {
+          link.classList.add('active');
+        } else {
+          // Keep active if current section is experience and we're looking at skills
+          // or just clear it. We'll clear it for a clean look unless it's specifically matched.
+          link.classList.remove('active');
+        }
+      });
+    }, 100));
   }
 
   // ─── Theme Toggle ────────────────────────────────────────

@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- SEO -->
-  <title>Meet Maraviya — Frontend Developer & AB Testing Specialist</title>
+  <title>Meet Maraviya — Frontend Developer & CRO Developer</title>
   <meta name="robots" content="noindex,nofollow" />
-  <meta name="description" content="Frontend Developer and CRO specialist with 8+ years building high-converting ecommerce experiences through A/B testing, Shopify development, and precision frontend engineering." />
+  <meta name="description" content="Frontend Developer and CRO Developer with 8+ years building high-converting ecommerce experiences through A/B testing, Shopify development, and precision frontend engineering." />
   <meta name="keywords" content="frontend developer, CRO developer, A/B testing, Shopify developer, Optimizely, Adobe Target, ecommerce optimization, conversion rate optimization" />
   <meta name="author" content="Meet Maraviya" />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Meet Maraviya — Frontend Developer & AB Testing Specialist" />
+  <meta property="og:title" content="Meet Maraviya — Frontend Developer & CRO Developer" />
   <meta property="og:description" content="8+ years building high-converting ecommerce experiences through A/B testing, CRO, and frontend engineering." />
   <meta property="og:type" content="website" />
 
@@ -64,12 +64,13 @@
       </a>
 
       <!-- Nav links -->
-      <div id="nav-links" class="nav-links">
+      <nav class="nav-links" id="nav-links" aria-label="Main Navigation">
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
-      </div>
+      </nav>
 
       <!-- Actions -->
       <div class="nav-actions">
@@ -125,7 +126,7 @@
       <!-- Headline -->
       <h1 class="hero-title" id="hero-title">
         Frontend Developer &<br>
-        <span class="hero-title-accent">AB Testing Specialist</span>
+        <span class="hero-title-accent">CRO Developer</span>
       </h1>
 
       <!-- Sub -->
@@ -194,13 +195,19 @@
         <div class="section-eyebrow">Case Studies</div>
         <h2 class="section-title" id="projects-title">Featured Work</h2>
         <p class="section-desc">
-          A curated selection of A/B tests, CRO experiments, and frontend projects across ecommerce and SaaS — each with real results.
+          A curated selection of CRO experiments, A/B tests, and web development projects across ecommerce, SaaS, and brand websites.
         </p>
       </div>
 
+      <!-- Project Type Tabs -->
+      <div class="projects-tabs anim-fadeup stagger-2" role="tablist" aria-label="Project type">
+        <button class="projects-tab active" data-tab="cro" role="tab" aria-selected="true">CRO Experiments</button>
+        <button class="projects-tab" data-tab="webdev" role="tab" aria-selected="false">Web Development</button>
+      </div>
+
       <!-- Controls -->
-      <div class="projects-controls anim-fadeup stagger-2">
-        <!-- Search + Sort row -->
+      <div class="projects-controls anim-fadeup stagger-3">
+        <!-- Search row -->
         <div class="projects-search-row">
           <!-- Search -->
           <div class="search-wrap">
@@ -214,14 +221,6 @@
               spellcheck="false"
             />
           </div>
-
-          <!-- Sort -->
-          <select id="sort-select" class="sort-select" aria-label="Sort projects">
-            <option value="newest">Newest First</option>
-            <option value="oldest">Oldest First</option>
-            <option value="featured">Featured First</option>
-            <option value="category">By Category</option>
-          </select>
         </div>
 
         <!-- Category filter pills -->
@@ -236,7 +235,7 @@
           <span>12</span> projects
         </div>
         <div style="font-size:var(--text-xs);color:var(--color-text-muted);">
-          Click any card to view full case study
+          Click any card to view full details
         </div>
       </div>
 
@@ -267,6 +266,23 @@
         <!-- Rendered dynamically -->
       </div>
 
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- EXPERIENCE                                         -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section id="experience" class="section" aria-labelledby="experience-title">
+    <div class="container">
+      <div class="section-header anim-fadeup">
+        <div class="section-eyebrow">Experience</div>
+        <h2 class="section-title" id="experience-title">Work History</h2>
+        <p class="section-desc">
+          Professional experience delivering scalable web applications and high-impact CRO experiments.
+        </p>
+      </div>
+      <!-- Rendered dynamically -->
+      <div class="experience-list"></div>
     </div>
   </section>
 
@@ -327,10 +343,6 @@
           <a href="mailto:meetmaraviya98@gmail.com" class="btn btn--primary btn--lg" id="contact-email-btn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
             Send Email
-          </a>
-          <a href="https://linkedin.com/in/meetmaraviya" target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--lg" id="contact-linkedin-btn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            LinkedIn
           </a>
         </div>
 

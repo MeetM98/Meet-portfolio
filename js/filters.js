@@ -1,22 +1,35 @@
 /**
  * Filters & Search — Meet Maraviya Portfolio
- * Manages filter state and renders filtered project grid.
+ * Manages filter state, tab switching, and renders filtered project grid.
  */
 window.filters = (() => {
 
   // ─── State ────────────────────────────────────────────
   let state = {
-    query:    '',
-    category: 'all',
-    sort:     'newest'
+    query:       '',
+    category:    'all',
+    projectType: 'cro'   // 'cro' or 'webdev'
   };
 
   const { projectSearchString } = window.utils;
-  const { renderProjectCard, renderEmptyState } = window.components;
+  const { renderProjectCard, renderCategoryFilters, renderEmptyState } = window.components;
 
-  // ─── Filter & sort projects ────────────────────────────
+  // ─── Get the right data source based on active tab ─────
+  function getProjectSource() {
+    return state.projectType === 'cro'
+      ? portfolioData.projects
+      : portfolioData.webProjects;
+  }
+
+  function getCategorySource() {
+    return state.projectType === 'cro'
+      ? portfolioData.categories
+      : portfolioData.webDevCategories;
+  }
+
+  // ─── Filter projects ──────────────────────────────────
   function getFilteredProjects() {
-    let projects = [...portfolioData.projects];
+    let projects = [...getProjectSource()];
 
     // Category filter
     if (state.category !== 'all') {
@@ -29,29 +42,13 @@ window.filters = (() => {
       projects = projects.filter(p => projectSearchString(p).includes(q));
     }
 
-    // Sort
-    switch (state.sort) {
-      case 'newest':
-        projects.sort((a, b) => {
-          const dateA = new Date(a.date.split(' ').reverse().join(' '));
-          const dateB = new Date(b.date.split(' ').reverse().join(' '));
-          return dateB - dateA;
-        });
-        break;
-      case 'oldest':
-        projects.sort((a, b) => {
-          const dateA = new Date(a.date.split(' ').reverse().join(' '));
-          const dateB = new Date(b.date.split(' ').reverse().join(' '));
-          return dateA - dateB;
-        });
-        break;
-      case 'category':
-        projects.sort((a, b) => a.category.localeCompare(b.category));
-        break;
-      case 'featured':
-        projects.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
-        break;
-    }
+    // Sort: featured first, then newest
+    projects.sort((a, b) => {
+      if (b.featured !== a.featured) return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+      const dateA = new Date(a.date.split(' ').reverse().join(' '));
+      const dateB = new Date(b.date.split(' ').reverse().join(' '));
+      return dateB - dateA;
+    });
 
     return projects;
   }
@@ -107,6 +104,14 @@ window.filters = (() => {
     }, 150);
   }
 
+  // ─── Re-render category pills for current tab ─────────
+  function renderCategoryPills() {
+    const bar = document.querySelector('.category-filters');
+    if (bar) {
+      bar.innerHTML = renderCategoryFilters(getCategorySource(), state.category);
+    }
+  }
+
   // ─── State setters ────────────────────────────────────
   function setCategory(id) {
     state.category = id;
@@ -126,16 +131,34 @@ window.filters = (() => {
     renderGrid();
   }
 
-  function setSort(s) {
-    state.sort = s;
+  function setProjectType(type) {
+    state.projectType = type;
+    state.category = 'all';
+    state.query = '';
+
+    // Clear search input
+    const searchInput = document.getElementById('search-input');
+    if (searchInput) searchInput.value = '';
+
+    // Update tab active state
+    document.querySelectorAll('.projects-tab').forEach(tab => {
+      const isActive = tab.dataset.tab === type;
+      tab.classList.toggle('active', isActive);
+      tab.setAttribute('aria-selected', isActive);
+    });
+
+    // Re-render category pills for this tab
+    renderCategoryPills();
+
+    // Re-render grid
     renderGrid();
   }
 
   // ─── Init ─────────────────────────────────────────────
   function init() {
     const searchInput = document.getElementById('search-input');
-    const sortSelect  = document.getElementById('sort-select');
     const filterBar   = document.querySelector('.category-filters');
+    const tabsBar     = document.querySelector('.projects-tabs');
 
     // Search (debounced)
     if (searchInput) {
@@ -151,9 +174,14 @@ window.filters = (() => {
       });
     }
 
-    // Sort
-    if (sortSelect) {
-      sortSelect.addEventListener('change', e => setSort(e.target.value));
+    // Tab switching
+    if (tabsBar) {
+      tabsBar.addEventListener('click', e => {
+        const tab = e.target.closest('.projects-tab');
+        if (tab && tab.dataset.tab) {
+          setProjectType(tab.dataset.tab);
+        }
+      });
     }
 
     // Category filter pills
@@ -168,6 +196,6 @@ window.filters = (() => {
     renderGrid();
   }
 
-  return { init, setCategory, setQuery, setSort, renderGrid, getFilteredProjects };
+  return { init, setCategory, setQuery, setProjectType, renderGrid, getFilteredProjects, renderCategoryPills };
 
 })();

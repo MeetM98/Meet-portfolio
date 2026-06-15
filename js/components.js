@@ -35,7 +35,7 @@ window.components = (() => {
       >
         <!-- Thumbnail -->
         <div class="card-thumb">
-          <div class="card-thumb-gradient" style="background: url('${project.afterImage}') center top / cover no-repeat;">
+          <div class="card-thumb-gradient" style="background: url('${project.afterImage || project.image}') center top / cover no-repeat;">
             <div class="card-thumb-overlay"></div>
             <div class="card-thumb-content">
               <div class="card-thumb-icon">${catIcon}</div>
@@ -150,7 +150,13 @@ window.components = (() => {
         href: `mailto:${personal.email}`,
         icon: svgEmail(),
         label: personal.email
-      }
+      },
+      {
+        href: personal.linkedin,
+        icon: svgLinkedin(),
+        label: 'LinkedIn',
+        external: true
+      },
     ];
 
     return links.map(l => /* html */`
@@ -171,10 +177,12 @@ window.components = (() => {
     const catColor = getCategoryColor(project.category);
     const catLabel = getCategoryLabel(project.category);
     const gradient = project.thumbnail?.gradient || '135deg, #6366f1, #8b5cf6';
+    const heroImage = project.afterImage || project.image;
+    const isWebDev = !!project.image && !project.beforeImage;
 
     return /* html */`
       <!-- Modal Hero Banner -->
-      <div class="modal-hero" style="background: url('${project.afterImage}') center top / cover no-repeat;">
+      <div class="modal-hero" style="background: url('${heroImage}') center top / cover no-repeat;">
         <div class="modal-hero-overlay"></div>
         <div class="modal-hero-content">
           <h2 class="modal-hero-title">${escapeHTML(project.title)}</h2>
@@ -187,7 +195,7 @@ window.components = (() => {
             </span>
             ${project.isLive ? `
               <span class="modal-meta-chip" style="background:rgba(16,185,129,0.2);border-color:rgba(16,185,129,0.4);">
-                <span class="live-dot"></span> Live Test
+                <span class="live-dot"></span> Live
               </span>
             ` : ''}
           </div>
@@ -205,14 +213,27 @@ window.components = (() => {
       <!-- Overview -->
       ${renderBlock('Overview', project.overview)}
 
-      <!-- What Changed -->
-      ${project.whatChanged?.length ? renderListBlock('What Changed', project.whatChanged) : ''}
+      ${isWebDev ? `
+        <!-- Key Features (Web Dev projects) -->
+        ${project.keyFeatures?.length ? renderListBlock('Key Features', project.keyFeatures) : ''}
 
-      <!-- Before / After Comparison -->
-      <div class="modal-block">
-        <div class="modal-block-label">Before / After Comparison</div>
-        ${renderComparison(project)}
-      </div>
+        <!-- Project Screenshot -->
+        <div class="modal-block">
+          <div class="modal-block-label">Project Screenshot</div>
+          <div class="modal-single-image">
+            <img src="${project.image}" alt="${escapeHTML(project.title)} screenshot" loading="lazy" />
+          </div>
+        </div>
+      ` : `
+        <!-- What Changed (CRO projects) -->
+        ${project.whatChanged?.length ? renderListBlock('What Changed', project.whatChanged) : ''}
+
+        <!-- Before / After Comparison -->
+        <div class="modal-block">
+          <div class="modal-block-label">Before / After Comparison</div>
+          ${renderComparison(project)}
+        </div>
+      `}
 
       <!-- Frontend Work Completed -->
       ${project.frontendWork?.length ? renderListBlock('Frontend Work Completed', project.frontendWork) : ''}
@@ -438,9 +459,52 @@ window.components = (() => {
     `;
   }
 
+  /* ─── Experience Item (Accordion) ──────────────────────── */
+  function renderExperienceItem(exp, index) {
+    // Determine if this is the first item (expanded by default)
+    const isExpanded = index === 0 ? 'is-expanded' : '';
+    
+    return /* html */`
+      <div class="experience-card accordion-card anim-fadeup ${isExpanded}">
+        <div class="exp-header-wrap" role="button" tabindex="0" aria-expanded="${index === 0 ? 'true' : 'false'}" aria-label="Toggle details for ${escapeHTML(exp.role)} at ${escapeHTML(exp.company)}">
+          <div class="exp-header-content">
+            <div class="exp-header">
+              <h3 class="exp-title">${escapeHTML(exp.role)}</h3>
+              <span class="exp-date">${escapeHTML(exp.date)}</span>
+            </div>
+            <div class="exp-meta">
+              <span class="exp-company">${escapeHTML(exp.company)}</span>
+              <span class="exp-dot">•</span>
+              <span class="exp-location">${escapeHTML(exp.location)}</span>
+              <span class="exp-dot">•</span>
+              <span class="exp-type">${escapeHTML(exp.type)}</span>
+            </div>
+          </div>
+          <div class="exp-toggle-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </div>
+        <div class="exp-body-wrap">
+          <div class="exp-body-inner">
+            <p class="exp-desc">${escapeHTML(exp.description)}</p>
+            <ul class="exp-bullets">
+              ${exp.bullets.map(b => `<li>${escapeHTML(b)}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   /* ─── SVG Icons ────────────────────────────────────────── */
   function svgEmail() {
     return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`;
+  }
+
+  function svgLinkedin() {
+    return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>`;
   }
 
   /* ─── Public API ───────────────────────────────────────── */
@@ -451,7 +515,8 @@ window.components = (() => {
     renderAboutCards,
     renderContactLinks,
     renderModalContent,
-    renderEmptyState
+    renderEmptyState,
+    renderExperienceItem
   };
 
 })();

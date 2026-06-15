@@ -997,6 +997,20 @@
   font-family: var(--font-mono);
 }
 
+/* ─── Modal Single Image (web dev projects) ───────────────── */
+.modal-single-image {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.modal-single-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 /* ─── Glassmorphism utility ────────────────────────────────── */
 .glass {
   background: rgba(15, 15, 26, 0.6);
@@ -1147,4 +1161,169 @@
   box-shadow: var(--shadow-md);
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-border);
+}
+
+/* ─── Experience Section ──────────────────────────────────── */
+.experience-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.experience-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  transition: transform var(--transition-base), border-color var(--transition-base);
+  overflow: hidden; /* for accordion */
+}
+
+.experience-card:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+.accordion-card.is-expanded {
+  border-color: var(--color-accent);
+}
+
+.exp-header-wrap {
+  padding: var(--space-6) var(--space-8);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--transition-base);
+}
+
+.exp-header-wrap:hover {
+  background: rgba(255,255,255,0.02);
+}
+
+.exp-header-content {
+  flex: 1;
+}
+
+.exp-toggle-icon {
+  color: var(--color-text-muted);
+  transition: all var(--transition-base);
+  margin-left: var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+}
+
+.accordion-card.is-expanded .exp-toggle-icon {
+  transform: rotate(180deg);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+
+.exp-body-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.accordion-card.is-expanded .exp-body-wrap {
+  grid-template-rows: 1fr;
+}
+
+.exp-body-inner {
+  overflow: hidden;
+  padding: 0 var(--space-8);
+}
+
+.accordion-card.is-expanded .exp-body-inner {
+  padding-bottom: var(--space-6);
+}
+
+.exp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-2);
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.exp-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-primary);
+}
+
+.exp-date {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-accent-light);
+  background: rgba(99,102,241,0.1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+}
+
+.exp-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  font-weight: var(--weight-medium);
+}
+
+.exp-company {
+  color: var(--color-text-secondary);
+  font-weight: var(--weight-semibold);
+}
+
+.exp-dot {
+  color: var(--color-border);
+}
+
+.exp-desc {
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-4);
+  line-height: var(--leading-relaxed);
+}
+
+.exp-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.exp-bullets li {
+  position: relative;
+  padding-left: var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--leading-relaxed);
+}
+
+.exp-bullets li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--color-accent);
+  font-weight: var(--weight-bold);
+}
+
+@media (max-width: 768px) {
+  .experience-card {
+    padding: var(--space-5);
+  }
 }
